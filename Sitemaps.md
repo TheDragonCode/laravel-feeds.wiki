@@ -103,6 +103,18 @@ class PostFeedItem extends FeedItem
 </sitemapindex>
 ```
 
+## Enabling
+
+Add a link to the feed class in the `config/feeds.php` file:
+
+```php
+return [
+    'channels' => [
+        App\Feeds\Sitemaps\PostFeed::class => (bool) env('FEED_SITEMAP_POSTS_ENABLED', true),
+    ],
+];
+```
+
 ## Links
 
 Don't forget to add a link to the sitemaps folder in the [config/filesystems.php](https://github.com/laravel/laravel/blob/12.x/config/filesystems.php#L76-L78) file:
