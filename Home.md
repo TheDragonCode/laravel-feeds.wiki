@@ -1,6 +1,6 @@
 Welcome to the **Laravel Feeds** wiki!
 
-Here you will find additional information on working with **Feeds**.
+### Contents
 
 * Examples
-  * [Sitemaps](https://github.com/TheDragonCode/laravel-feeds/wiki/Sitemaps)
+ * [Sitemaps](https://github.com/TheDragonCode/laravel-feeds/wiki/Sitemaps)
