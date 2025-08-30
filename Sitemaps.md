@@ -99,3 +99,21 @@ class PostFeedItem extends FeedItem
     </sitemap>
 </sitemapindex>
 ```
+
+## Links
+
+Don't forget to add a link to the sitemaps folder in the [config/filesystems.php](https://github.com/laravel/laravel/blob/12.x/config/filesystems.php#L76-L78) file:
+
+```php
+
+    'links' => [
+        public_path('storage') => storage_path('app/public'),
+        public_path('sitemaps') => storage_path('app/public/sitemaps'),
+    ],
+```
+
+After that, run the console command:
+
+```bash
+php artisan storage:link
+```
