@@ -5,3 +5,4 @@ Welcome to the **Laravel Feeds** wiki!
 * Examples
   * [Sitemaps](Sitemaps)
   * [Instagram](Instagram)
+  * [Yandex](Yandex)
