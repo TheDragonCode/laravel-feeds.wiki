@@ -107,7 +107,7 @@ Don't forget to add a link to the sitemaps folder in the [config/filesystems.php
 ```php
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        public_path('storage')  => storage_path('app/public'),
         public_path('sitemaps') => storage_path('app/public/sitemaps'),
     ],
 ```
