@@ -60,7 +60,7 @@ XML;
 
     public function footer(): string
     {
-        return "\n</shop>\n</yml_catalog>";
+        return "</shop>\n</yml_catalog>";
     }
 
     public function filename(): string
@@ -121,7 +121,22 @@ class YandexFeedItem extends FeedItem
             'currencyId' => 'RUR',
             'vendor'     => $this->model->brand,
 
-            'picture' => $this->model->image,
+            '@picture' => $this->model->images,
+
+            '@param' => [
+                [
+                    '@attributes' => ['name' => 'Артикул'],
+                    '@value'      => $this->model->article,
+                ],
+                [
+                    '@attributes' => ['name' => 'Код цвета'],
+                    '@value'      => fake()->randomDigit(),
+                ],
+                [
+                    '@attributes' => ['name' => 'Пол'],
+                    '@value'      => fake()->boolean() ? 'male' : 'female',
+                ],
+            ],
         ];
     }
 }
@@ -149,7 +164,7 @@ php artisan feed:generate
 
 ```xml
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2025-08-30T20:39:26+00:00">
+<yml_catalog date="2025-08-30T23:12:27+00:00">
     <shop>
         <name>Laravel</name>
         <company>Laravel</company>
@@ -166,117 +181,166 @@ php artisan feed:generate
         </categories>
 <offers>
 <offer id="1" available="true" type="vendor.model">
-  <url>https://example.com/products/ratione-deserunt-eum-qui-quia-eligendi-omnis-praesentium-ipsam</url>
-  <barcode>GD-UNDE</barcode>
-  <name>Inventore Vero Commodi</name>
-  <description>Iusto possimus quos qui qui in. Velit sint aut qui numquam. Itaque quaerat quaerat impedit voluptate consequuntur et molestiae. Ex tempore modi qui.</description>
+  <url>https://example.com/products/quia-inventore-explicabo-aut-est-et-deserunt</url>
+  <barcode>GD-A</barcode>
+  <name>Itaque Beatae At</name>
+  <description>Cum fugiat eos consequatur libero enim occaecati dolores et. Voluptas illo quia facere provident maxime.</description>
   <delivery>true</delivery>
-  <price>427</price>
+  <price>935</price>
   <currencyId>RUR</currencyId>
-  <vendor>Rempel PLC</vendor>
-  <picture>https://via.placeholder.com/640x480.png/007700?text=sed</picture>
+  <vendor>Ryan-Dach</vendor>
+  <picture>https://via.placeholder.com/640x480.png/00dd00?text=voluptatem</picture>
+  <picture>https://via.placeholder.com/640x480.png/00cc44?text=aspernatur</picture>
+  <picture>https://via.placeholder.com/640x480.png/00bbdd?text=numquam</picture>
+  <param name="Артикул">GD-A</param>
+  <param name="Код цвета">6</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="2" available="true" type="vendor.model">
-  <url>https://example.com/products/exercitationem-corrupti-a-consectetur-nisi-maiores-odit</url>
-  <barcode>GD-DOLOREMQUE</barcode>
-  <name>Ipsam Beatae Corporis</name>
-  <description>Est quibusdam molestias cum quod. Voluptas cum distinctio et libero excepturi consequatur. Dignissimos repellat eius voluptatem veritatis voluptatibus quis vitae.</description>
+  <url>https://example.com/products/iste-reprehenderit-nihil-earum-quod-autem-tempora</url>
+  <barcode>GD-QUI</barcode>
+  <name>Porro Est Sed</name>
+  <description>Velit commodi est qui dolorem quo. Repellendus consequatur qui et aliquam soluta vel. Quis est possimus laudantium rerum sit.</description>
   <delivery>true</delivery>
-  <price>242</price>
+  <price>316</price>
   <currencyId>RUR</currencyId>
-  <vendor>Bosco Inc</vendor>
-  <picture>https://via.placeholder.com/640x480.png/00ff55?text=molestias</picture>
+  <vendor>King-Jones</vendor>
+  <picture>https://via.placeholder.com/640x480.png/00bbdd?text=magnam</picture>
+  <picture>https://via.placeholder.com/640x480.png/0088cc?text=consequatur</picture>
+  <picture>https://via.placeholder.com/640x480.png/00dd99?text=excepturi</picture>
+  <param name="Артикул">GD-QUI</param>
+  <param name="Код цвета">4</param>
+  <param name="Пол">male</param>
 </offer>
 <offer id="3" available="true" type="vendor.model">
-  <url>https://example.com/products/dolorem-dolorem-dolores-repellat-ducimus</url>
-  <barcode>GD-MODI</barcode>
-  <name>Dicta Vel Nisi</name>
-  <description>Dolores ipsa vitae asperiores blanditiis quia nostrum earum. Voluptatem aut et rerum dignissimos aut. Reprehenderit eaque est sed vitae maxime adipisci porro.</description>
+  <url>https://example.com/products/aspernatur-omnis-aut-libero-vitae-officiis-facere-est</url>
+  <barcode>GD-PERSPICIATIS</barcode>
+  <name>Soluta Possimus Exercitationem</name>
+  <description>Numquam non vel et. Corporis voluptatem omnis ducimus laudantium sit quis quia. Voluptas ad ex saepe veniam sit voluptate. Voluptatem perspiciatis exercitationem exercitationem tempora.</description>
   <delivery>true</delivery>
-  <price>240</price>
+  <price>965</price>
   <currencyId>RUR</currencyId>
-  <vendor>Kihn Inc</vendor>
-  <picture>https://via.placeholder.com/640x480.png/007733?text=enim</picture>
+  <vendor>Hauck, Koepp and Beatty</vendor>
+  <picture>https://via.placeholder.com/640x480.png/005599?text=consequatur</picture>
+  <picture>https://via.placeholder.com/640x480.png/002288?text=voluptate</picture>
+  <picture>https://via.placeholder.com/640x480.png/00cc33?text=in</picture>
+  <param name="Артикул">GD-PERSPICIATIS</param>
+  <param name="Код цвета">7</param>
+  <param name="Пол">male</param>
 </offer>
 <offer id="4" available="true" type="vendor.model">
-  <url>https://example.com/products/sed-commodi-cumque-modi-qui</url>
-  <barcode>GD-VOLUPTATIBUS</barcode>
-  <name>Qui Expedita Dolores</name>
-  <description>Sit vero dolorum et voluptatum et. Odio et cum tempora. Dolor asperiores porro voluptatem est.</description>
+  <url>https://example.com/products/cumque-aut-fugit-quia</url>
+  <barcode>GD-NON</barcode>
+  <name>Ipsum Consequuntur Nostrum</name>
+  <description>Quia accusantium minus maiores vero debitis. Id magni commodi id recusandae. Doloremque et animi dolore.</description>
   <delivery>true</delivery>
-  <price>378</price>
+  <price>716</price>
   <currencyId>RUR</currencyId>
-  <vendor>Ferry-Lesch</vendor>
-  <picture>https://via.placeholder.com/640x480.png/007744?text=veritatis</picture>
+  <vendor>Steuber PLC</vendor>
+  <picture>https://via.placeholder.com/640x480.png/0044ee?text=voluptatibus</picture>
+  <picture>https://via.placeholder.com/640x480.png/00ffaa?text=est</picture>
+  <picture>https://via.placeholder.com/640x480.png/0033bb?text=incidunt</picture>
+  <param name="Артикул">GD-NON</param>
+  <param name="Код цвета">7</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="5" available="true" type="vendor.model">
-  <url>https://example.com/products/neque-quia-laborum-eius-ipsum-architecto-unde-nobis</url>
-  <barcode>GD-MAGNI</barcode>
-  <name>Beatae Quas Aut</name>
-  <description>Ab et commodi nemo. Aliquam cum debitis molestiae sed tempora mollitia ab. Fugiat non iste asperiores reprehenderit et recusandae. Vel commodi rerum et eum occaecati quas.</description>
+  <url>https://example.com/products/rerum-vel-excepturi-est-non-est</url>
+  <barcode>GD-VOLUPTATEM</barcode>
+  <name>Rerum Aut Ut</name>
+  <description>Rerum velit sit soluta vitae numquam. Dolor at ut repellat ut sit fugiat ea molestias. Atque omnis aut amet ut deserunt et autem. Voluptatem deleniti beatae quia sapiente ipsum incidunt.</description>
   <delivery>true</delivery>
-  <price>166</price>
+  <price>877</price>
   <currencyId>RUR</currencyId>
-  <vendor>Tromp, Ratke and Wyman</vendor>
-  <picture>https://via.placeholder.com/640x480.png/004466?text=nam</picture>
+  <vendor>Cruickshank, Jerde and Walker</vendor>
+  <picture>https://via.placeholder.com/640x480.png/008899?text=fuga</picture>
+  <picture>https://via.placeholder.com/640x480.png/00bbaa?text=quia</picture>
+  <picture>https://via.placeholder.com/640x480.png/0022aa?text=architecto</picture>
+  <param name="Артикул">GD-VOLUPTATEM</param>
+  <param name="Код цвета">8</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="6" available="true" type="vendor.model">
-  <url>https://example.com/products/iure-qui-alias-ipsum</url>
-  <barcode>GD-TEMPORIBUS</barcode>
-  <name>Magni Quibusdam Architecto</name>
-  <description>Ut maiores omnis incidunt commodi illum similique. Sit unde animi aut aut rerum sapiente modi. Minus sunt maxime ad ullam id recusandae corrupti.</description>
+  <url>https://example.com/products/consequatur-expedita-et-et-laudantium-alias-ipsam</url>
+  <barcode>GD-NIHIL</barcode>
+  <name>Asperiores Cupiditate Non</name>
+  <description>Quia nobis voluptas perferendis. Repellendus veritatis labore voluptates mollitia error sunt. Nobis veritatis iure repudiandae accusamus ipsum odit. Rerum minima est adipisci assumenda dolores omnis.</description>
   <delivery>true</delivery>
-  <price>362</price>
+  <price>954</price>
   <currencyId>RUR</currencyId>
-  <vendor>Weissnat Group</vendor>
-  <picture>https://via.placeholder.com/640x480.png/00cc11?text=sint</picture>
+  <vendor>Howell-Hauck</vendor>
+  <picture>https://via.placeholder.com/640x480.png/007799?text=adipisci</picture>
+  <picture>https://via.placeholder.com/640x480.png/001122?text=dolor</picture>
+  <picture>https://via.placeholder.com/640x480.png/0033ee?text=fuga</picture>
+  <param name="Артикул">GD-NIHIL</param>
+  <param name="Код цвета">0</param>
+  <param name="Пол">male</param>
 </offer>
 <offer id="7" available="true" type="vendor.model">
-  <url>https://example.com/products/rerum-pariatur-quae-dolorem-numquam-est</url>
-  <barcode>GD-PARIATUR</barcode>
-  <name>Fugit Qui Vitae</name>
-  <description>A quo dolores numquam commodi nam. Quae quas nesciunt incidunt provident voluptas libero ut. Tempore occaecati mollitia at rerum consectetur velit. Qui qui quibusdam molestiae.</description>
+  <url>https://example.com/products/voluptatem-eligendi-qui-id-quia-qui</url>
+  <barcode>GD-BEATAE</barcode>
+  <name>Eos Dolorem Quibusdam</name>
+  <description>Inventore nulla optio inventore illum alias repellendus a. Et veniam ut earum tempora corporis. A quia ullam laborum. Et qui ut et corporis.</description>
   <delivery>true</delivery>
-  <price>355</price>
+  <price>681</price>
   <currencyId>RUR</currencyId>
-  <vendor>Kilback Inc</vendor>
-  <picture>https://via.placeholder.com/640x480.png/00bb77?text=doloribus</picture>
+  <vendor>Becker, Schoen and Ankunding</vendor>
+  <picture>https://via.placeholder.com/640x480.png/0011aa?text=impedit</picture>
+  <picture>https://via.placeholder.com/640x480.png/00aacc?text=nesciunt</picture>
+  <picture>https://via.placeholder.com/640x480.png/0011ee?text=veritatis</picture>
+  <param name="Артикул">GD-BEATAE</param>
+  <param name="Код цвета">1</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="8" available="true" type="vendor.model">
-  <url>https://example.com/products/qui-voluptate-et-est-ullam-magnam-et</url>
-  <barcode>GD-DOLORE</barcode>
-  <name>Tempora Praesentium Vitae</name>
-  <description>Dolorem recusandae sunt tenetur sit. Facilis laborum amet voluptas ullam eos expedita nam neque. Facere repellendus dolores omnis alias ullam esse. Vel aliquam inventore tenetur rerum.</description>
+  <url>https://example.com/products/et-provident-eaque-odio-ut-esse-ipsa-quisquam</url>
+  <barcode>GD-UT</barcode>
+  <name>Officia Nihil Maxime</name>
+  <description>Aut mollitia nostrum cum voluptatum. Accusamus qui voluptatem voluptas delectus iure enim facere. Provident quidem ipsam quis alias.</description>
   <delivery>true</delivery>
-  <price>562</price>
+  <price>795</price>
   <currencyId>RUR</currencyId>
-  <vendor>Bayer-Dach</vendor>
-  <picture>https://via.placeholder.com/640x480.png/009955?text=expedita</picture>
+  <vendor>Windler Inc</vendor>
+  <picture>https://via.placeholder.com/640x480.png/008899?text=qui</picture>
+  <picture>https://via.placeholder.com/640x480.png/007733?text=molestiae</picture>
+  <picture>https://via.placeholder.com/640x480.png/002222?text=dolores</picture>
+  <param name="Артикул">GD-UT</param>
+  <param name="Код цвета">8</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="9" available="true" type="vendor.model">
-  <url>https://example.com/products/dolorem-architecto-voluptas-odio-nulla-et-possimus-temporibus</url>
-  <barcode>GD-ISTE</barcode>
-  <name>Alias Cupiditate Ea</name>
-  <description>Optio qui eaque reiciendis sequi. Dolores ab autem numquam id ut qui sequi. Et numquam aut dolorem et illo ab vitae sit.</description>
+  <url>https://example.com/products/aut-tempora-et-animi-sit-aliquam</url>
+  <barcode>GD-DOLOR</barcode>
+  <name>Odio Tempora Iusto</name>
+  <description>Non qui temporibus sed rerum non nihil. Consequuntur earum velit cupiditate ex. Magnam tenetur illo tempore saepe tenetur sint. Molestiae sint dicta eius ipsam. Tempora consequatur quam ut ut et.</description>
   <delivery>true</delivery>
-  <price>683</price>
+  <price>347</price>
   <currencyId>RUR</currencyId>
-  <vendor>Gorczany LLC</vendor>
-  <picture>https://via.placeholder.com/640x480.png/00ddaa?text=necessitatibus</picture>
+  <vendor>Rolfson, Kub and Quigley</vendor>
+  <picture>https://via.placeholder.com/640x480.png/00dd33?text=similique</picture>
+  <picture>https://via.placeholder.com/640x480.png/005577?text=quas</picture>
+  <picture>https://via.placeholder.com/640x480.png/007744?text=eum</picture>
+  <param name="Артикул">GD-DOLOR</param>
+  <param name="Код цвета">1</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="10" available="true" type="vendor.model">
-  <url>https://example.com/products/consectetur-nam-asperiores-nisi-sit-odit</url>
-  <barcode>GD-EX</barcode>
-  <name>Quis Excepturi Sit</name>
-  <description>Quos quisquam odio suscipit ipsa impedit sit ut. Beatae dolor voluptatem quia perspiciatis libero vel facere. Minima vel totam laborum eos tenetur.</description>
+  <url>https://example.com/products/quam-aut-hic-corporis-ab-rem-rerum-quae</url>
+  <barcode>GD-IPSA</barcode>
+  <name>Perferendis Commodi Laborum</name>
+  <description>Expedita officia illum explicabo numquam voluptas ut a earum. Amet ratione fuga non. Et voluptatem velit reprehenderit.</description>
   <delivery>true</delivery>
-  <price>978</price>
+  <price>574</price>
   <currencyId>RUR</currencyId>
-  <vendor>Gorczany, Turner and Hansen</vendor>
-  <picture>https://via.placeholder.com/640x480.png/00dd55?text=sit</picture>
+  <vendor>Konopelski-Dicki</vendor>
+  <picture>https://via.placeholder.com/640x480.png/003333?text=quis</picture>
+  <picture>https://via.placeholder.com/640x480.png/00cc88?text=necessitatibus</picture>
+  <picture>https://via.placeholder.com/640x480.png/0099ee?text=unde</picture>
+  <param name="Артикул">GD-IPSA</param>
+  <param name="Код цвета">7</param>
+  <param name="Пол">female</param>
 </offer>
 </offers>
-
 </shop>
 </yml_catalog>
 ```
