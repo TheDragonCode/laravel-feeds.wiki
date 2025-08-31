@@ -1,7 +1,7 @@
 ## Create a feed files
 
 ```bash
-php artisan make:feed Sitemaps/Product -i
+php artisan make:feed Sitemaps/Product -t
 ```
 
 ## Filling the feed
