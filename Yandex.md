@@ -1,7 +1,7 @@
 ## Create a feed files
 
 ```bash
-php artisan make:feed Yandex -t
+php artisan make:feed Yandex -it
 ```
 
 ## Filling the feed
@@ -15,6 +15,7 @@ namespace App\Feeds;
 use App\Models\Product;
 use DragonCode\LaravelFeed\Data\ElementData;
 use DragonCode\LaravelFeed\Feeds\Feed;
+use DragonCode\LaravelFeed\Feeds\Info\FeedInfo;
 use DragonCode\LaravelFeed\Feeds\Items\FeedItem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -33,34 +34,23 @@ class YandexFeed extends Feed
 
     public function header(): string
     {
-        $date  = now()->toIso8601String();
-        $name  = config('app.name');
-        $url   = config('app.url');
-        $email = config('app.email', 'foo@example.com');
+        $date = now()->toIso8601String();
 
         return <<<XML
-<!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="$date">
-    <shop>
-        <name>$name</name>
-        <company>$name</company>
-        <url>$url</url>
-        <platform>$name</platform>
-        <email>$email</email>
-        <currencies>
-            <currency id="RUR" rate="1"/>
-        </currencies>
-        <categories>
-            <category id="41">Домашние майки</category>
-            <category id="539">Велосипедки</category>
-            <category id="44">Ремни</category>
-        </categories>
-XML;
+            <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
+            <yml_catalog date="$date">
+                <shop>
+            XML;
     }
 
     public function footer(): string
     {
         return "</shop>\n</yml_catalog>";
+    }
+
+    public function info(): FeedInfo
+    {
+        return new Info\YandexFeedInfo;
     }
 
     public function filename(): string
@@ -71,6 +61,60 @@ XML;
     public function item(Model $model): FeedItem
     {
         return new Items\YandexFeedItem($model);
+    }
+}
+```
+
+## Fillint the feed info
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Feeds\Info;
+
+use DragonCode\LaravelFeed\Feeds\Info\FeedInfo;
+
+class YandexFeedInfo extends FeedInfo
+{
+    public function toArray(): array
+    {
+        return [
+            'name'     => config('app.name'),
+            'company'  => config('app.name'),
+            'platform' => config('app.name'),
+
+            'url'   => config('app.url'),
+            'email' => config('emails.manager'),
+
+            'currencies' => [
+                '@currency' => [
+                    [
+                        '@attributes' => [
+                            'id'   => 'RUR',
+                            'rate' => '1',
+                        ],
+                    ],
+                ],
+            ],
+
+            'categories' => [
+                '@category' => [
+                    [
+                        '@attributes' => ['id' => 41],
+                        '@value'      => 'Домашние майки',
+                    ],
+                    [
+                        '@attributes' => ['id' => 539],
+                        '@value'      => 'Велосипедки',
+                    ],
+                    [
+                        '@attributes' => ['id' => 44],
+                        '@value'      => 'Ремни',
+                    ],
+                ],
+            ],
+        ];
     }
 }
 ```
@@ -164,21 +208,22 @@ php artisan feed:generate
 
 ```xml
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2025-08-30T23:12:27+00:00">
+<yml_catalog date="2025-08-31T20:36:09+00:00">
     <shop>
-        <name>Laravel</name>
-        <company>Laravel</company>
-        <url>https://example.com</url>
-        <platform>Laravel</platform>
-        <email>foo@example.com</email>
-        <currencies>
-            <currency id="RUR" rate="1"/>
-        </currencies>
-        <categories>
-            <category id="41">Домашние майки</category>
-            <category id="539">Велосипедки</category>
-            <category id="44">Ремни</category>
-        </categories>
+<name>Laravel</name>
+<company>Laravel</company>
+<platform>Laravel</platform>
+<url>https://example.com</url>
+<email/>
+<currencies>
+  <currency id="RUR" rate="1"/>
+</currencies>
+<categories>
+  <category id="41">Домашние майки</category>
+  <category id="539">Велосипедки</category>
+  <category id="44">Ремни</category>
+</categories>
+
 <offers>
 <offer id="1" available="true" type="vendor.model">
   <url>https://example.com/products/quia-inventore-explicabo-aut-est-et-deserunt</url>
@@ -193,7 +238,7 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/00cc44?text=aspernatur</picture>
   <picture>https://via.placeholder.com/640x480.png/00bbdd?text=numquam</picture>
   <param name="Артикул">GD-A</param>
-  <param name="Код цвета">6</param>
+  <param name="Код цвета">0</param>
   <param name="Пол">female</param>
 </offer>
 <offer id="2" available="true" type="vendor.model">
@@ -209,8 +254,8 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/0088cc?text=consequatur</picture>
   <picture>https://via.placeholder.com/640x480.png/00dd99?text=excepturi</picture>
   <param name="Артикул">GD-QUI</param>
-  <param name="Код цвета">4</param>
-  <param name="Пол">male</param>
+  <param name="Код цвета">9</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="3" available="true" type="vendor.model">
   <url>https://example.com/products/aspernatur-omnis-aut-libero-vitae-officiis-facere-est</url>
@@ -225,8 +270,8 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/002288?text=voluptate</picture>
   <picture>https://via.placeholder.com/640x480.png/00cc33?text=in</picture>
   <param name="Артикул">GD-PERSPICIATIS</param>
-  <param name="Код цвета">7</param>
-  <param name="Пол">male</param>
+  <param name="Код цвета">3</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="4" available="true" type="vendor.model">
   <url>https://example.com/products/cumque-aut-fugit-quia</url>
@@ -241,8 +286,8 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/00ffaa?text=est</picture>
   <picture>https://via.placeholder.com/640x480.png/0033bb?text=incidunt</picture>
   <param name="Артикул">GD-NON</param>
-  <param name="Код цвета">7</param>
-  <param name="Пол">female</param>
+  <param name="Код цвета">5</param>
+  <param name="Пол">male</param>
 </offer>
 <offer id="5" available="true" type="vendor.model">
   <url>https://example.com/products/rerum-vel-excepturi-est-non-est</url>
@@ -257,8 +302,8 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/00bbaa?text=quia</picture>
   <picture>https://via.placeholder.com/640x480.png/0022aa?text=architecto</picture>
   <param name="Артикул">GD-VOLUPTATEM</param>
-  <param name="Код цвета">8</param>
-  <param name="Пол">female</param>
+  <param name="Код цвета">5</param>
+  <param name="Пол">male</param>
 </offer>
 <offer id="6" available="true" type="vendor.model">
   <url>https://example.com/products/consequatur-expedita-et-et-laudantium-alias-ipsam</url>
@@ -273,8 +318,8 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/001122?text=dolor</picture>
   <picture>https://via.placeholder.com/640x480.png/0033ee?text=fuga</picture>
   <param name="Артикул">GD-NIHIL</param>
-  <param name="Код цвета">0</param>
-  <param name="Пол">male</param>
+  <param name="Код цвета">9</param>
+  <param name="Пол">female</param>
 </offer>
 <offer id="7" available="true" type="vendor.model">
   <url>https://example.com/products/voluptatem-eligendi-qui-id-quia-qui</url>
@@ -289,7 +334,7 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/00aacc?text=nesciunt</picture>
   <picture>https://via.placeholder.com/640x480.png/0011ee?text=veritatis</picture>
   <param name="Артикул">GD-BEATAE</param>
-  <param name="Код цвета">1</param>
+  <param name="Код цвета">6</param>
   <param name="Пол">female</param>
 </offer>
 <offer id="8" available="true" type="vendor.model">
@@ -305,7 +350,7 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/007733?text=molestiae</picture>
   <picture>https://via.placeholder.com/640x480.png/002222?text=dolores</picture>
   <param name="Артикул">GD-UT</param>
-  <param name="Код цвета">8</param>
+  <param name="Код цвета">4</param>
   <param name="Пол">female</param>
 </offer>
 <offer id="9" available="true" type="vendor.model">
@@ -337,7 +382,7 @@ php artisan feed:generate
   <picture>https://via.placeholder.com/640x480.png/00cc88?text=necessitatibus</picture>
   <picture>https://via.placeholder.com/640x480.png/0099ee?text=unde</picture>
   <param name="Артикул">GD-IPSA</param>
-  <param name="Код цвета">7</param>
+  <param name="Код цвета">3</param>
   <param name="Пол">female</param>
 </offer>
 </offers>
