@@ -1,7 +1,7 @@
 ## Create a feed files
 
 ```bash
-php artisan make:feed Yandex -i
+php artisan make:feed Yandex -t
 ```
 
 ## Filling the feed
