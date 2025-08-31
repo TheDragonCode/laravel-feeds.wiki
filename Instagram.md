@@ -1,7 +1,7 @@
 ## Create a feed files
 
 ```bash
-php artisan make:feed Instagram -i
+php artisan make:feed Instagram -t
 ```
 
 ## Filling the feed
